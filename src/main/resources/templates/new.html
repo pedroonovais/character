@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <meta charset="UTF-8">
+    <title>Character</title>
+</head>
+<body>
+
+<h1 class="text-primary text-2xl font-bold">Character</h1>
+
+<main class="grid place-items-center">
+   <form class="w-full max-w-md" method="POST" th:object="${character}">
+       <fieldset class="fieldset">
+           <legend class="fieldset-legend" th:text="#{name}"></legend>
+           <input th:field="*{name}" th:errorclass="input-error" type="text" class="input" />
+           <p class="label text-error" th:errors="*{name}"></p>
+       </fieldset>
+
+       <fieldset class="mb-4 rounded-md">
+           <legend class="fieldset-legend" th:text="#{species}"></legend>
+           <select
+                   th:field="*{species}"
+                   class="select select-bordered w-full max-w-xs"
+                   th:classappend="${#fields.hasErrors('species')} ? 'select-error' : ''">
+               <option value="HUMAN">HUMAN</option>
+               <option value="CYBORG">CYBORG</option>
+               <option value="ALIEN">ALIEN</option>
+               <option value="ANDROID">ANDROID</option>
+           </select>
+           <p class="mt-1 text-sm text-error" th:errors="*{species}"></p>
+       </fieldset>
+
+
+       <fieldset class="fieldset">
+           <legend class="fieldset-legend" th:text="#{startingLevel}"></legend>
+           <input th:field="*{startingLevel}" id="range-score" type="range" min="2" max="99" class="range range-primary" />
+           <p id="label-score" class="label" th:text="${character.startingLevel}"></p>
+       </fieldset>
+
+       <fieldset class="fieldset">
+           <legend class="fieldset-legend" th:text="#{specialAbility}"></legend>
+           <input th:field="*{specialAbility}" th:errorclass="input-error" type="text" maxlength="60" class="input" />
+           <p class="label text-error" th:errors="*{specialAbility}"></p>
+       </fieldset>
+
+       <fieldset class="fieldset">
+           <legend class="fieldset-legend" th:text="#{bio}"></legend>
+           <textarea th:field="*{bio}" th:errorclass="input-error" type="text" maxlength="280" class="input" />
+           <p class="label text-error" th:errors="*{bio}"></p>
+       </fieldset>
+
+       <fieldset class="fieldset">
+           <legend class="fieldset-legend" th:text="#{creationDate}"></legend>
+           <input th:field="*{creationDate}" th:errorclass="input-error" type="date" class="input" />
+           <p class="label text-error" th:errors="*{creationDate}"></p>
+       </fieldset>
+
+       <div>
+           <a href="/character" class="btn btn-neutral" th:text="#{cancel}"></a>
+           <button class="btn btn-primary" th:text="#{save}"></button>
+       </div>
+
+   </form>
+</main>
+
+<script>
+    document.querySelector("#range-score").addEventListener("input", (e) => {
+        document.querySelector("#label-score").textContent = e.target.value;
+    })
+</script>
+
+</body>
+</html>
